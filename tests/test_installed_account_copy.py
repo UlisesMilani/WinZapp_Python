@@ -211,3 +211,22 @@ def test_adopt_keeps_the_id_and_refuses_a_duplicate(tmp_path):
         registry.adopt(ACCOUNT, "again")
     with pytest.raises(ValueError):
         registry.adopt("../escape", "x")
+
+
+def test_the_offer_speaks_the_installed_language_when_the_portable_has_none(tmp_path):
+    install = make_install(tmp_path / "inst")
+    (install / "data" / "global" / "app.json").write_text(json.dumps({"language": "es-ES"}))
+    portable = tmp_path / "portable" / "data"
+    (portable / "global").mkdir(parents=True)
+    chosen = copy._offer_i18n(_I18n(), str(install), str(portable))
+    assert chosen.language == "es-ES"
+
+
+def test_the_offer_keeps_the_portables_own_language(tmp_path):
+    install = make_install(tmp_path / "inst")
+    (install / "data" / "global" / "app.json").write_text(json.dumps({"language": "es-ES"}))
+    portable = tmp_path / "portable" / "data"
+    (portable / "global").mkdir(parents=True)
+    (portable / "global" / "app.json").write_text(json.dumps({"language": "pt-BR"}))
+    own = _I18n()
+    assert copy._offer_i18n(own, str(install), str(portable)) is own
