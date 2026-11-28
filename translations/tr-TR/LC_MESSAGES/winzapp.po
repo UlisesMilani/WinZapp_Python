@@ -15375,6 +15375,12 @@ msgstr "Bir kişi bir sohbette &yazarken duyur"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py
+msgctxt "speech_read_message_first_label"
+msgid "Read the message &before the contact's name"
+msgstr "Mesajı kişinin adından önce &oku"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/settings_dialog.py
 msgctxt "speech_silence_while_recording_label"
 msgid ""
 "Mute spo&ken content announcements and the Send button while recording a "
@@ -15395,12 +15401,6 @@ msgctxt "speech_speak_other_conv_label"
 msgid "&Automatically speak messages in other chats while the program is open"
 msgstr ""
 "&Program açıkken diğer sohbetlerdeki mesajları otomatik olarak seslendir"
-
-#: translations/en-US/LC_MESSAGES/winzapp.po
-#: client/ui/dialogs/settings_dialog.py
-msgctxt "speech_read_message_first_label"
-msgid "Read the &message before the contact's name"
-msgstr "Read the message before the contact's &name"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py

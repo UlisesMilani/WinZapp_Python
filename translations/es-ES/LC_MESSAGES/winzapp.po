@@ -15527,6 +15527,12 @@ msgstr "Anunciar cuando un contacto &está escribiendo en un chat"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py
+msgctxt "speech_read_message_first_label"
+msgid "Read the message &before the contact's name"
+msgstr "Leer el mensaje antes del &nombre del contacto"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/settings_dialog.py
 msgctxt "speech_silence_while_recording_label"
 msgid ""
 "Mute spo&ken content announcements and the Send button while recording a "
@@ -15548,12 +15554,6 @@ msgid "&Automatically speak messages in other chats while the program is open"
 msgstr ""
 "&Hablar mensajes automáticamente en otros chats mientras el programa está "
 "abierto"
-
-#: translations/en-US/LC_MESSAGES/winzapp.po
-#: client/ui/dialogs/settings_dialog.py
-msgctxt "speech_read_message_first_label"
-msgid "Read the &message before the contact's name"
-msgstr "Leer el mensaje antes del &nombre del contacto"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py

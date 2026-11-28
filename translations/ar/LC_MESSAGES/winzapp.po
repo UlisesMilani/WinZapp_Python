@@ -15217,6 +15217,12 @@ msgstr "الإعلان عندما &يكتب جهة اتصال في دردشة"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py
+msgctxt "speech_read_message_first_label"
+msgid "Read the message &before the contact's name"
+msgstr "&قراءة الرسالة قبل اسم جهة الاتصال"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/settings_dialog.py
 msgctxt "speech_silence_while_recording_label"
 msgid ""
 "Mute spo&ken content announcements and the Send button while recording a "
@@ -15234,12 +15240,6 @@ msgstr "تحدث تلقائيًا بالرسائل في الدر&دشة النش
 msgctxt "speech_speak_other_conv_label"
 msgid "&Automatically speak messages in other chats while the program is open"
 msgstr "تحدث تلقائيًا بالرسائل &في دردشات أخرى بينما البرنامج مفتوح"
-
-#: translations/en-US/LC_MESSAGES/winzapp.po
-#: client/ui/dialogs/settings_dialog.py
-msgctxt "speech_read_message_first_label"
-msgid "Read the &message before the contact's name"
-msgstr ""
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py
