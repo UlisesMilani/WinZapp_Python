@@ -15551,6 +15551,12 @@ msgstr ""
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py
+msgctxt "speech_read_message_first_label"
+msgid "Read the &message before the contact's name"
+msgstr "Leer el mensaje antes del &nombre del contacto"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/settings_dialog.py
 msgctxt "spell_check_label"
 msgid "Spell checking in &the message field"
 msgstr "Co&rrección ortográfica en el campo de mensaje"

@@ -1406,6 +1406,8 @@ DEFAULT_SETTINGS = {
         "announce_link_previews": True,
         "speak_active_conv_messages": True,
         "speak_other_conv_messages": True,
+        # Speak the message before the contact name. New key: no migration.
+        "read_message_first": False,
         "silence_while_recording": False
     },
     "active_sound_pack": "default",

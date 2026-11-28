@@ -458,6 +458,27 @@ def format_foreground_sender(msg: dict, main_window, i18n) -> str:
     return message_sender_label(label, msg, main_window, i18n)
 
 
+def read_message_first(settings) -> bool:
+    """Settings > Speech: speak the message before the contact's name.
+
+    Off (the default) keeps "Name: message". Only the spoken announcements
+    follow it; a toast banner keeps its own title and body."""
+    value = ((settings or {}).get("speech_content") or {}).get("read_message_first")
+    return value is True
+
+
+def spoken_incoming_message(name_part: str, body: str, settings) -> str:
+    """"name_part: body", or "body, name_part" when the user wants the message
+    read first. An empty body is just the name; an empty name just the body."""
+    if not body:
+        return name_part
+    if not name_part:
+        return body
+    if read_message_first(settings):
+        return f"{body}, {name_part}"
+    return f"{name_part}: {body}"
+
+
 def format_foreground_message(msg: dict, main_window, i18n, body: str) -> str:
     """Open-chat announcement, without punctuation for a hidden sender."""
     sender = format_foreground_sender(msg, main_window, i18n)
@@ -465,7 +486,11 @@ def format_foreground_message(msg: dict, main_window, i18n, body: str) -> str:
     hidden = not sender and hide_unnamed_sender_numbers_enabled(
         getattr(main_window, "settings", None)
     )
-    return body if hidden else f"{sender}: {body}"
+    if hidden:
+        return body
+    if read_message_first(getattr(main_window, "settings", None)):
+        return f"{body}, {sender}" if sender else body
+    return f"{sender}: {body}"
 
 
 def format_toast_unread_suffix(unread_count: int, i18n) -> str:
@@ -724,9 +749,9 @@ def announce_background_message(main_window, i18n, title: str, body: str) -> Non
         speech = getattr(main_window, "settings", {}).get("speech_content", {})
         if not speech.get("speak_other_conv_messages", True):
             return
-        spoken = i18n.t("fg_new_msg").format(name=title)
-        if body:
-            spoken += f": {body}"
+        spoken = spoken_incoming_message(
+            i18n.t("fg_new_msg").format(name=title), body,
+            getattr(main_window, "settings", None))
         wx.CallAfter(main_window.output, spoken)
     except Exception as e:
         print(f"[NotificationManager] fallback announcement failed: {e}")

@@ -894,6 +894,11 @@ class SettingsDialog(LazyUnitsMixin, ShortcutsTabMixin, TranscriptionTabMixin, E
         )
         speech_sizer.Add(self._speak_other_conv_check, 0, wx.ALL, 8)
 
+        self._read_message_first_check = wx.CheckBox(
+            self._speech_page, label=i18n.t("speech_read_message_first_label")
+        )
+        speech_sizer.Add(self._read_message_first_check, 0, wx.ALL, 8)
+
         self._speech_page.SetSizer(speech_sizer)
         self._speech_dialog.set_body(self._speech_page)
 
@@ -3019,6 +3024,7 @@ class SettingsDialog(LazyUnitsMixin, ShortcutsTabMixin, TranscriptionTabMixin, E
             self._announce_link_previews_check.SetValue(speech.get("announce_link_previews", True))
             self._speak_active_conv_check.SetValue(speech.get("speak_active_conv_messages", True))
             self._speak_other_conv_check.SetValue(speech.get("speak_other_conv_messages", True))
+            self._read_message_first_check.SetValue(speech.get("read_message_first", False))
         if wanted(unit, "audio"):
             self._silence_while_recording_check.SetValue(speech.get("silence_while_recording", False))
         if wanted(unit, "sounds"):
@@ -4594,6 +4600,9 @@ class SettingsDialog(LazyUnitsMixin, ShortcutsTabMixin, TranscriptionTabMixin, E
             self.main_window.settings.setdefault("speech_content", {})[
                 "speak_other_conv_messages"
             ] = self._speak_other_conv_check.GetValue()
+            self.main_window.settings.setdefault("speech_content", {})[
+                "read_message_first"
+            ] = self._read_message_first_check.GetValue()
         if ready(self, "audio"):
             self.main_window.settings.setdefault("speech_content", {})[
                 "silence_while_recording"
@@ -5311,6 +5320,7 @@ class SettingsDialog(LazyUnitsMixin, ShortcutsTabMixin, TranscriptionTabMixin, E
             self._announce_link_previews_check.SetLabel(i18n.t("speech_announce_link_previews_label"))
             self._speak_active_conv_check.SetLabel(i18n.t("speech_speak_active_conv_label"))
             self._speak_other_conv_check.SetLabel(i18n.t("speech_speak_other_conv_label"))
+            self._read_message_first_check.SetLabel(i18n.t("speech_read_message_first_label"))
         if ready(self, "audio"):
             self._silence_while_recording_check.SetLabel(i18n.t("speech_silence_while_recording_label"))
         if ready(self, "general"):
