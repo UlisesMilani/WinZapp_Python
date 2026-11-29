@@ -46,6 +46,12 @@ def row_lead(sender: str, replying_to: str, body: str, hide_sender: bool = False
     stays together and moves after the body. A row without a sender is the same
     either way."""
     if hide_sender:
+        if message_first:
+            # The reply reference follows the body here too: the user chose to
+            # read the message first, and an own row has no name to keep apart.
+            if not body:
+                return replying_to
+            return f"{body}, {replying_to}" if replying_to else body
         return f"{replying_to}: {body}" if replying_to else body
     header = f"{sender}, {replying_to}" if replying_to else sender
     if message_first:

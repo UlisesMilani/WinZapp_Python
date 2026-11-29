@@ -40,7 +40,9 @@ def test_message_first_keeps_the_reply_header_together():
 
 def test_message_first_hidden_sender_and_empty_parts():
     assert row_lead("Ana", "", "hola", True, True) == "hola"
-    assert row_lead("Ana", "r Luis", "hola", True, True) == "r Luis: hola"
+    assert row_lead("Ana", "r Luis", "hola", True, True) == "hola, r Luis"
+    assert row_lead("Ana", "r Luis", "", True, True) == "r Luis"
+    assert row_lead("Ana", "r Luis", "hola", True, False) == "r Luis: hola"
     assert row_lead("", "", "hola", False, True) == "hola"
     assert row_lead("Ana", "", "", False, True) == "Ana"
 
