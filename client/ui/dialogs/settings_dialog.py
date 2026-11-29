@@ -3033,7 +3033,10 @@ class SettingsDialog(LazyUnitsMixin, ShortcutsTabMixin, TranscriptionTabMixin, E
             self._announce_link_previews_check.SetValue(speech.get("announce_link_previews", True))
             self._speak_active_conv_check.SetValue(speech.get("speak_active_conv_messages", True))
             self._speak_other_conv_check.SetValue(speech.get("speak_other_conv_messages", True))
-            self._message_row_order = list(row_order_module.row_order(self.main_window.settings))
+            saved_row_order = speech.get("message_row_order", [])
+            self._message_row_order = (
+                list(saved_row_order) if row_order_module.valid_order(saved_row_order)
+                else list(row_order_module.row_order(self.main_window.settings)))
             self._message_row_order_changed = False
         if wanted(unit, "audio"):
             self._silence_while_recording_check.SetValue(speech.get("silence_while_recording", False))
