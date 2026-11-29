@@ -15376,8 +15376,8 @@ msgstr "Bir kişi bir sohbette &yazarken duyur"
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py
 msgctxt "speech_read_message_first_label"
-msgid "Read the message &before the contact's name"
-msgstr "Mesajı kişinin adından önce &oku"
+msgid "In the message list, read the message &before the contact's name"
+msgstr "Mesaj listesinde mesajı kişinin adından önce &oku"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py

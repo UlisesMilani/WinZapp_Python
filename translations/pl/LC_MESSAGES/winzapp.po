@@ -15551,8 +15551,8 @@ msgstr "Ogłaszaj, &gdy kontakt pisze w czacie"
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py
 msgctxt "speech_read_message_first_label"
-msgid "Read the message &before the contact's name"
-msgstr "Czytaj wiadomość &przed nazwą kontaktu"
+msgid "In the message list, read the message &before the contact's name"
+msgstr "Na liście wiadomości czytaj wiadomość &przed nazwą kontaktu"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py

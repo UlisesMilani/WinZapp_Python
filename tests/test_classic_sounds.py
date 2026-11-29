@@ -91,3 +91,37 @@ def test_classic_sounds_installed_false_once_pruned(tmp_path):
     shutil.copytree(PACK, tmp_path / "default")
     sel.prune_to_whatsapp(str(tmp_path))
     assert not ss.classic_sounds_installed(_default_pack(tmp_path / "default"))
+
+
+# The Listen button of Settings > Sound events plays what the program plays.
+def _preview(key, override="", classic=False):
+    import sys
+    sys.path.insert(0, str(ROOT / "client"))
+    from ui.dialogs.sound_event_files import preview_path
+    pack = _default_pack()
+    return preview_path(pack, pack, key, override, classic)
+
+
+def test_listen_plays_the_classic_file_when_the_option_is_on():
+    pack = _default_pack()
+    for key in ss.CLASSIC_EVENT_FILES:
+        assert _preview(key, classic=True) == ss.resolve_classic_sound_path(pack, key)
+        assert os.path.join(ss.CLASSIC_SOUNDS_FOLDER, ss.CLASSIC_EVENT_FILES[key]) in _preview(key, classic=True)
+
+
+def test_listen_plays_the_normal_file_when_the_option_is_off():
+    pack = _default_pack()
+    for key in ss.CLASSIC_EVENT_FILES:
+        assert _preview(key, classic=False) == ss.resolve_sound_event_path(pack, pack, key, "")
+        assert ss.CLASSIC_SOUNDS_FOLDER not in _preview(key, classic=False)
+
+
+def test_listen_keeps_a_custom_file_over_the_classic_one(tmp_path):
+    custom = tmp_path / "mine.wav"
+    custom.write_bytes(b"RIFF")
+    assert _preview("message_current", str(custom), classic=True) == str(custom)
+
+
+def test_listen_keeps_the_normal_file_for_an_event_without_a_classic_one():
+    key = next(k for k, _f in ss.SOUND_EVENTS if k not in ss.CLASSIC_EVENT_FILES)
+    assert _preview(key, classic=True) == _preview(key, classic=False)

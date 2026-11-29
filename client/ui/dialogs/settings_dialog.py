@@ -4360,6 +4360,8 @@ class SettingsDialog(LazyUnitsMixin, ShortcutsTabMixin, TranscriptionTabMixin, E
         if old_message_list_mode == "dataview":
             old_message_list_mode = "listbox"
         old_show_listbox_count = bool(ui_settings.get("show_listbox_item_count", False))
+        old_read_message_first = (self.main_window.settings.get("speech_content") or {}).get(
+            "read_message_first", False) is True
         if ready(self, "messages"):
             new_show_listbox_count = self._show_listbox_count_cb.GetValue()
             ui_settings["message_list_mode"] = new_message_list_mode
@@ -4903,6 +4905,14 @@ class SettingsDialog(LazyUnitsMixin, ShortcutsTabMixin, TranscriptionTabMixin, E
             self.main_window.add_chats_to_ui()
         if sender_numbers_changed and not (self_reference_changed or vm_mode_changed or unsaved_mark_changed
                                            or channels_changed or unread_position_changed):
+            if cp is not None and getattr(cp, "conversation", None) is not None:
+                cp.populate_messages(preserve_focus=True)
+        # "Message before the contact" in the message list: the open list is
+        # rendered again, or its rows would keep the old order until reloaded.
+        if (((self.main_window.settings.get("speech_content") or {}).get(
+                "read_message_first", False) is True) != old_read_message_first
+                and not (self_reference_changed or vm_mode_changed or unsaved_mark_changed
+                         or channels_changed or unread_position_changed or sender_numbers_changed)):
             if cp is not None and getattr(cp, "conversation", None) is not None:
                 cp.populate_messages(preserve_focus=True)
         if self_reference_changed or vm_mode_changed:

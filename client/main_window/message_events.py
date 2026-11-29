@@ -1368,10 +1368,8 @@ class MessageEventsMixin:
                 play_foreground_message_sound(self, SCOPE_OTHER, remote_jid)
                 if speech.get("speak_other_conv_messages", True):
                     title = format_notification_title(msg, self, self.i18n)
-                    from core.notification_manager import spoken_incoming_message
-                    self.output(spoken_incoming_message(
-                        self.i18n.t("fg_new_msg").format(name=title), body,
-                        self.settings))
+                    spoken = self.i18n.t("fg_new_msg").format(name=title) + f": {body}"
+                    self.output(spoken)
             return  # never send system toast when window is active
 
         # Window is not focused: a muted chat is never "open" from here, so

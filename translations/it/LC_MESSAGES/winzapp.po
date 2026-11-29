@@ -15602,8 +15602,9 @@ msgstr "Pronuncia quando un contatto &sta scrivendo in una chat"
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py
 msgctxt "speech_read_message_first_label"
-msgid "Read the message &before the contact's name"
-msgstr "Leggi il messaggio prima del &nome del contatto"
+msgid "In the message list, read the message &before the contact's name"
+msgstr ""
+"Nell'elenco dei messaggi, leggi il messaggio prima del &nome del contatto"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py

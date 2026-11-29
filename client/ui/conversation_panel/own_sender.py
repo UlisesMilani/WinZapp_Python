@@ -28,11 +28,30 @@ def should_hide_sender(msg, settings) -> bool:
     return bool((msg.get("key") or {}).get("fromMe")) and not is_call_log(msg)
 
 
-def row_lead(sender: str, replying_to: str, body: str, hide_sender: bool = False) -> str:
+def read_message_first_in_list(settings) -> bool:
+    """Settings > Accessibility > Spoken content: in the message list, a row
+    reads its message before the contact's name. Off unless explicitly on.
+    Only the list rows follow it: spoken announcements and toasts do not."""
+    sc = settings.get("speech_content") if isinstance(settings, dict) else None
+    return isinstance(sc, dict) and sc.get("read_message_first") is True
+
+
+def row_lead(sender: str, replying_to: str, body: str, hide_sender: bool = False,
+             message_first: bool = False) -> str:
     """Sender, optional "replying to X" clause and body, as a row starts:
     ``Sender, replying to X: body``. Without its sender the row starts with the
-    clause, or with the body itself when it is not a reply."""
+    clause, or with the body itself when it is not a reply.
+
+    *message_first* turns it into ``body, Sender, replying to X``: the header
+    stays together and moves after the body. A row without a sender is the same
+    either way."""
     if hide_sender:
         return f"{replying_to}: {body}" if replying_to else body
     header = f"{sender}, {replying_to}" if replying_to else sender
+    if message_first:
+        if not body:
+            return header
+        if not header:
+            return body
+        return f"{body}, {header}"
     return f"{header}: {body}"

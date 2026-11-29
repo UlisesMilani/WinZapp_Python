@@ -15519,8 +15519,8 @@ msgstr "Anunțați când un contact &scrie într-o conversație"
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py
 msgctxt "speech_read_message_first_label"
-msgid "Read the message &before the contact's name"
-msgstr "Ci&tește mesajul înainte de numele contactului"
+msgid "In the message list, read the message &before the contact's name"
+msgstr "În lista de mesaje, ci&tește mesajul înainte de numele contactului"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/ui/dialogs/settings_dialog.py

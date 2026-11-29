@@ -43,7 +43,8 @@ from core.utils import (
     video_seconds,
 )
 from core.transcription import stored as stored_transcription
-from ui.conversation_panel.own_sender import row_lead, should_hide_sender
+from ui.conversation_panel.own_sender import (
+    read_message_first_in_list, row_lead, should_hide_sender)
 
 
 def _with_inline_text(main_window, msg, line: str, i18n) -> str:
@@ -1261,7 +1262,8 @@ class MessageRenderingMixin:
             pieces = [row_lead(sender, replying_to, body,
                                should_hide_sender(msg, self.main_window.settings)
                                or (not sender and hide_unnamed_sender_numbers_enabled(
-                                   self.main_window.settings)))]
+                                   self.main_window.settings)),
+                               read_message_first_in_list(self.main_window.settings))]
         is_forwarded = not self._is_system_event(msg) and self._is_message_forwarded(msg)
         if msg.get("pinInChat") and pin_marker:
             pieces[0] = f"📌 {i18n.t('message_pinned')}, {pieces[0]}"
