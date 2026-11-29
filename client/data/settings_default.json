@@ -205,6 +205,7 @@
         "speak_active_conv_messages": true,
         "speak_other_conv_messages": true,
         "read_message_first": false,
+        "message_row_order": [],
         "silence_while_recording": false
     },
     "active_sound_pack": "default",

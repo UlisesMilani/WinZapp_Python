@@ -1408,6 +1408,7 @@ DEFAULT_SETTINGS = {
         "speak_other_conv_messages": True,
         # Speak the message before the contact name. New key: no migration.
         "read_message_first": False,
+        "message_row_order": [],
         "silence_while_recording": False
     },
     "active_sound_pack": "default",
