@@ -4,6 +4,8 @@ This release brings fixes on top of 3.0.0.0.
 
 WHAT'S NEW
 
+- Voice messages: in the noise reducer window (Settings > Audio), the engine list now has two more levels besides Neural and the noise gate: "Medium (SpeexDSP)" and "Light (WebRTC)". Both clean the whole recording when you send it, with no model to download. If the chosen one cannot run, the basic noise reduction is used and WinZapp says so.
+
 - Messaggi vocali: premi Shift+Invio su un messaggio vocale o un file audio ricevuto, oppure scegli "Traduci messaggio" nel menu contestuale, per tradurlo. WinZapp usa la trascrizione già salvata con il messaggio; senza, lo trascrive con i tuoi provider di IA online (con la solita finestra di consenso) o con Whisper su questo computer e traduce il testo con il provider di traduzione che hai configurato. Con la traduzione automatica attiva, anche i messaggi vocali in arrivo trascritti automaticamente vengono tradotti, entro il limite di età della traduzione automatica.
 - Nelle impostazioni audio, alla voce Riproduzione audio, puoi scegliere se mettere in pausa il messaggio vocale che stai ascoltando quando inizi a registrare con il microfono. L’opzione è attiva per impostazione predefinita. Puoi riprendere l’ascolto dallo stesso punto.
 - Nelle informazioni della chat, apri Media, cerca il mittente, il nome del file o il sito e premi Invio. Premi Invio sul risultato per andare al messaggio originale. Ctrl+Maiusc+F9 sposta il segnalibro 0 sul messaggio corrente. Ctrl+0 vi ritorna da un’altra chat. Dal menu contestuale delle chat puoi attivare gli annunci dei cambiamenti di stato visibili di un contatto fino alla disattivazione o alla disconnessione.

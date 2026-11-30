@@ -701,7 +701,7 @@
 
 <p>Enable microphone noise reduction in Settings &gt; Audio. Open the noise reducer settings to download the model once, choose the processor (CPU, CUDA 12/13 on Windows, or CoreML on Mac) and manage its required components. Processing stays on your computer. Choose the engine, processing moment and failure action in the same window:</p>
 <dl>
-  <dt>Noise reduction engine</dt><dd>Neural / Basic (noise gate)</dd>
+  <dt>Noise reduction engine</dt><dd>Neural / Medium (SpeexDSP) / Light (WebRTC) / Basic (noise gate)</dd>
   <dt>Process voice messages</dt><dd>When sending / While recording</dd>
   <dt>When noise reduction fails</dt><dd>Send with basic noise reduction (default) / Keep the voice message pending to try sending it again</dd>
 </dl>
@@ -1823,6 +1823,7 @@
   <tr><td class="field-name">3.1.0.0</td><td>Downloaded update waiting: when a newer release of the selected channel comes out while WinZapp stays open, the downloaded update that waits for you to exit (Settings &gt; General, install on exit) or that you left for later is replaced by it, without asking and without installing anything. WinZapp downloads and checks the new version and only then swaps the package; if the download or the check fails, the last verified package keeps waiting. The channel and the integrity checks do not change.</td></tr>
   <tr><td class="field-name">3.1.0.0</td><td>Settings &gt; General, "When a WinZapp update finishes downloading in the background": "Ask whether to install it now" opens the install question as soon as the download finishes; "Only tell me it is ready, and I install it from the Help menu" only tells you, and you install whenever you want from Help &gt; Install downloaded update. Neither choice requires turning on installation on exit.</td></tr>
   <tr><td class="field-name">3.1.0.0</td><td>Calls, call settings: choosing the default (or the saved) microphone or speaker again in the settings inside a call now takes effect even after a quick switch (Ctrl+Alt+Shift+H/G) in the same call: the boxes show the device in use, and the call used to stay on the old device. Choosing "Default" makes WinZapp read Windows' device list again, so a microphone that became the default after WinZapp opened is used.</td></tr>
+  <tr><td class="field-name">3.1.0.0</td><td>Voice messages: in the noise reducer window (Settings &gt; Audio), the engine list now has two more levels besides Neural and the noise gate: "Medium (SpeexDSP)" and "Light (WebRTC)". Both clean the whole recording when you send it, with no model to download. If the chosen one cannot run, the basic noise reduction is used and WinZapp says so.</td></tr>
 </table>
 
   </section>

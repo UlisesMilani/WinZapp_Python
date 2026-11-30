@@ -4,6 +4,8 @@ W tej wersji dodano tłumaczenie wiadomości głosowych, dyktowanie, napisy na �
 
 NOWOŚCI
 
+- Wiadomości głosowe: w oknie redukcji szumów (Ustawienia > Dźwięk) lista silników ma teraz dwa dodatkowe poziomy obok neuronowego i bramki szumów: „Średnia (SpeexDSP)” i „Lekka (WebRTC)”. Obie czyszczą całe nagranie przy wysyłaniu, bez pobierania modelu. Jeśli wybrany silnik nie może działać, używana jest podstawowa redukcja szumów, a WinZapp o tym informuje.
+
 - Tłumaczenie wiadomości głosowych: na otrzymanej wiadomości głosowej lub pliku audio naciśnij Shift+Enter albo wybierz „Przetłumacz wiadomość” z menu kontekstowego. WinZapp użyje zapisanej transkrypcji. Gdy jej brakuje, skorzysta z dostępnego dostawcy AI online po uzyskaniu wymaganej zgody albo z Whispera na tym komputerze. Tekst przetłumaczy skonfigurowany dostawca tłumaczeń. Jeśli włączysz automatyczne tłumaczenie, WinZapp będzie także tłumaczyć automatycznie transkrybowane przychodzące wiadomości głosowe, o ile mieszczą się w limicie wieku wiadomości.
 - W oknie „Odtwarzanie audio” (Ustawienia > Dźwięk) można wybrać, czy rozpoczęcie nagrania z mikrofonu wstrzymuje odtwarzanie wiadomości głosowej. Opcja jest domyślnie włączona. Odtwarzanie można ręcznie wznowić od miejsca wstrzymania.
 - W informacjach o czacie otwórz kartę Media. Wpisz nazwę nadawcy, nazwę pliku lub link i naciśnij Enter. Naciśnij Enter na wyniku, aby przejść do wiadomości zawierającej plik. Ctrl+Shift+F9 przenosi zakładkę 0 do bieżącej wiadomości. Ctrl+0 pozwala wrócić do tej wiadomości z innego czatu. W menu kontekstowym listy czatów można też włączyć ogłaszanie zmian statusu online jednego kontaktu. Ogłaszanie działa do wyłączenia tej opcji lub rozłączenia z WhatsAppem.

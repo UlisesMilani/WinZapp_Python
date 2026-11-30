@@ -701,7 +701,7 @@
 
 <p>Potlačení šumu mikrofonu zapněte v Nastavení &gt; Zvuk. Otevřete nastavení potlačení šumu, stáhněte model (stačí jednou), vyberte procesor (CPU, CUDA 12/13 ve Windows nebo CoreML na Macu) a spravujte jeho požadované součásti. Zpracování zůstává ve vašem počítači. Ve stejném okně vyberte engine, okamžik zpracování a akci při selhání:</p>
 <dl>
-  <dt>Typ potlačení šumu</dt><dd>Neurální / Základní (šumová brána)</dd>
+  <dt>Typ potlačení šumu</dt><dd>Neurální / Střední (SpeexDSP) / Lehká (WebRTC) / Základní (šumová brána)</dd>
   <dt>Zpracovat hlasové zprávy</dt><dd>Při odeslání / Při nahrávání</dd>
   <dt>Když potlačení šumu selže</dt><dd>Odeslat se základním potlačením šumu (výchozí) / Ponechat hlasovou zprávu čekající, abyste ji zkusili odeslat znovu</dd>
 </dl>
@@ -1823,6 +1823,7 @@
   <tr><td class="field-name">3.1.0.0</td><td>Stažená aktualizace čeká: pokud ve zvoleném kanálu vyjde novější verze, zatímco je WinZapp otevřený, již stažená aktualizace, která čeká na ukončení (Nastavení &gt; Obecné, instalace při ukončení) nebo kterou jste odložili, se jí nahradí, bez ptaní a bez instalace. WinZapp novou verzi stáhne a zkontroluje a teprve pak balíček vymění; pokud stažení nebo kontrola selže, poslední ověřený balíček dál čeká. Kanál a kontroly integrity se nemění.</td></tr>
   <tr><td class="field-name">3.1.0.0</td><td>Nastavení &gt; Obecné, "Když se aktualizace WinZappu dokončí stahování na pozadí": "Zeptat se, zda ji nainstalovat hned" otevře otázku na instalaci hned po dokončení stahování; "Jen mi oznámit, že je připravená, a nainstaluji ji z nabídky Nápověda" jen oznámí, a nainstalujete, kdy chcete, v Nápověda &gt; Nainstalovat staženou aktualizaci. Žádná z voleb nevyžaduje zapnout instalaci při ukončení.</td></tr>
   <tr><td class="field-name">3.1.0.0</td><td>Hovory, nastavení hovoru: opětovný výběr výchozího (nebo uloženého) mikrofonu či reproduktoru v nastavení uvnitř hovoru nyní platí i po rychlé změně (Ctrl+Alt+Shift+H/G) ve stejném hovoru: pole ukazují používané zařízení, zatímco hovor dříve zůstával na starém zařízení. Při výběru "Výchozí" WinZapp znovu načte seznam zařízení Windows, takže se použije mikrofon, který se stal výchozím po spuštění WinZapp.</td></tr>
+  <tr><td class="field-name">3.1.0.0</td><td>Hlasové zprávy: v okně redukce šumu (Nastavení &gt; Zvuk) mají motory vedle Neurálního a šumové brány dvě další úrovně: "Střední (SpeexDSP)" a "Lehká (WebRTC)". Obě vyčistí celou nahrávku při odeslání a nestahuje se žádný model. Pokud zvolený motor nelze spustit, použije se základní potlačení šumu a WinZapp to oznámí.</td></tr>
 </table>
 
   </section>

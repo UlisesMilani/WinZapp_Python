@@ -701,7 +701,7 @@
 
 <p>Ative a redução de ruído do microfone em Definições &gt; Áudio. Abra as definições do redutor para transferir o modelo uma única vez, escolher o processador (CPU, CUDA 12/13 no Windows ou CoreML no Mac) e gerir os componentes necessários. O áudio é processado no seu computador. Nessa mesma janela, escolha o motor, o momento e a ação em caso de falha:</p>
 <dl>
-  <dt>Motor de redução de ruído</dt><dd>Neuronal / Básica (gate de ruído)</dd>
+  <dt>Motor de redução de ruído</dt><dd>Neuronal / Média (SpeexDSP) / Ligeira (WebRTC) / Básica (gate de ruído)</dd>
   <dt>Processar as mensagens de voz</dt><dd>Ao enviar / Durante a gravação</dd>
   <dt>Quando a redução de ruído falha</dt><dd>Enviar com redução de ruído básica (predefinição) / Manter a mensagem de voz pendente para tentar enviar novamente</dd>
 </dl>
@@ -1823,6 +1823,7 @@
   <tr><td class="field-name">3.1.0.0</td><td>Atualização descarregada à espera: se sair uma versão mais recente do canal escolhido enquanto o WinZapp continua aberto, a atualização já descarregada que aguarda a saída (Configurações &gt; Geral, instalar ao sair) ou que deixou para depois é substituída por ela, sem perguntar e sem instalar nada. O WinZapp descarrega e verifica a versão nova e só então troca o pacote; se a transferência ou a verificação falhar, o último pacote verificado continua à espera. O canal e as verificações de integridade não mudam.</td></tr>
   <tr><td class="field-name">3.1.0.0</td><td>Configurações &gt; Geral, "Quando uma atualização do WinZapp terminar de ser descarregada em segundo plano": "Perguntar se quero instalar agora" abre a pergunta de instalação assim que a transferência termina; "Apenas avisar que está pronta; instalo-a a partir do menu Ajuda" apenas avisa, e instala quando quiser em Ajuda &gt; Instalar atualização transferida. Nenhuma das duas escolhas exige ativar a instalação ao sair.</td></tr>
   <tr><td class="field-name">3.1.0.0</td><td>Chamadas, definições da chamada: voltar a escolher, nas definições dentro da chamada, o microfone ou o altifalante predefinido (ou o guardado) passa a valer mesmo depois de uma troca rápida (Ctrl+Alt+Shift+H/G) na mesma chamada: as caixas mostram o dispositivo em uso, e a chamada deixava de mudar e continuava no dispositivo antigo. Ao escolher "Predefinido", o WinZapp lê de novo a lista de dispositivos do Windows, e um microfone que passou a predefinido depois de o WinZapp abrir passa a ser usado.</td></tr>
+  <tr><td class="field-name">3.1.0.0</td><td>Mensagens de voz: na janela do redutor de ruído (Definições &gt; Áudio), a lista de motores tem agora mais dois níveis além de Neuronal e do gate de ruído: "Média (SpeexDSP)" e "Ligeira (WebRTC)". Os dois limpam a gravação inteira ao enviar, sem descarregar nenhum modelo. Se o escolhido não puder ser executado, é usada a redução de ruído básica e o WinZapp avisa.</td></tr>
 </table>
 
   </section>

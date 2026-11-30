@@ -4,6 +4,8 @@ Esta versão traz correções sobre a 3.0.0.0.
 
 NOVIDADES
 
+- Mensagens de voz: na janela do redutor de ruído (Configurações > Áudio), a lista de motores tem agora mais dois níveis além de Neural e do gate de ruído: "Média (SpeexDSP)" e "Leve (WebRTC)". Os dois limpam a gravação inteira ao enviar, sem baixar nenhum modelo. Se o escolhido não puder ser executado, a redução de ruído básica é usada e o WinZapp avisa.
+
 - Mensagens de voz: pressione Shift+Enter numa mensagem de voz ou arquivo de áudio recebido, ou escolha "Traduzir mensagem" no menu de contexto, para traduzi-lo. O WinZapp usa a transcrição já salva na mensagem; sem ela, transcreve com os seus provedores de IA online (com a janela de consentimento de sempre) ou com o Whisper neste computador e traduz o texto com o provedor de tradução que você configurou. Com a tradução automática ligada, as mensagens de voz recebidas e transcritas automaticamente também são traduzidas, dentro do limite de idade da tradução automática.
 - Em Configurações > Áudio > Reprodução de áudio, você pode escolher se iniciar uma gravação pelo microfone pausa a mensagem de voz que está ouvindo. A opção vem ativada. Você pode retomar a reprodução do ponto em que parou.
 - Nos dados da conversa, abra Mídia, pesquise pelo remetente, nome do arquivo ou site e pressione Enter. Pressione Enter no resultado para ir à mensagem original. Ctrl+Shift+F9 move o marcador 0 para a mensagem atual. Ctrl+0 volta a ela de outra conversa. O menu de contexto da lista de conversas permite anunciar as mudanças visíveis de conexão de um contato até desativar a opção ou perder a conexão.

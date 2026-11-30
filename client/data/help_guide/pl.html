@@ -702,7 +702,7 @@
 
 <p>Włącz redukcję szumów mikrofonu w Ustawienia &gt; Dźwięk. Przycisk „Ustawienia redukcji szumów” otwiera okno pobierania modelu, wyboru urządzenia (CPU, CUDA 12/13 w Windows lub Core ML na Macu) i zarządzania wymaganymi składnikami. Dźwięk jest przetwarzany na komputerze. W tym samym oknie wybierz rodzaj redukcji szumów, moment przetwarzania wiadomości głosowych i działanie w razie niepowodzenia redukcji neuronowej:</p>
 <dl>
-  <dt>Rodzaj redukcji szumów</dt><dd>Neuronowa / Podstawowa (bramka szumów)</dd>
+  <dt>Rodzaj redukcji szumów</dt><dd>Neuronowa / Średnia (SpeexDSP) / Lekka (WebRTC) / Podstawowa (bramka szumów)</dd>
   <dt>Moment przetwarzania wiadomości głosowych</dt><dd>Podczas wysyłania / Podczas nagrywania</dd>
   <dt>Gdy neuronowa redukcja szumów się nie powiedzie</dt><dd>Wyślij z podstawową redukcją szumów (domyślne) / Pozostaw wiadomość głosową jako oczekującą, aby spróbować wysłać ją ponownie</dd>
 </dl>
@@ -1824,6 +1824,7 @@
   <tr><td class="field-name">3.1.0.0</td><td>Oczekująca aktualizacja: gdy podczas pracy WinZappa pojawi się nowsze wydanie w wybranym kanale, zastąpi ono pobraną aktualizację odłożoną na później lub czekającą na zamknięcie programu. WinZapp pobiera i weryfikuje nowszą paczkę przed wymianą. Jeśli pobieranie lub weryfikacja się nie powiedzie, ostatni sprawdzony pakiet pozostanie gotowy. Sama wymiana pakietu odbywa się bez pytania i bez instalacji. Ustawienie kanału i zasady weryfikacji pozostają takie same.</td></tr>
   <tr><td class="field-name">3.1.0.0</td><td>W kategorii „Ogólne” w ustawieniach opcja „Gdy pobieranie aktualizacji WinZappa w tle dobiegnie końca” pozwala wybrać „Pytaj, czy zainstalować ją od razu” albo „Tylko powiadamiaj o gotowej aktualizacji. Zainstaluję ją z menu Pomoc”. W drugim przypadku samodzielnie wybierasz Pomoc &gt; Zainstaluj pobraną aktualizację. Oba ustawienia działają także przy wyłączonej instalacji przy zakończeniu pracy.</td></tr>
   <tr><td class="field-name">3.1.0.0</td><td>Połączenia, ustawienia połączenia: ponowny wybór domyślnego (lub zapisanego) mikrofonu albo głośnika w ustawieniach wewnątrz połączenia działa teraz także po szybkiej zmianie (Ctrl+Alt+Shift+H/G) w tym samym połączeniu: pola pokazują używane urządzenie, a połączenie zostawało przy starym urządzeniu. Po wybraniu "Domyślne" WinZapp ponownie odczytuje listę urządzeń systemu Windows, więc używany jest mikrofon, który stał się domyślny po otwarciu WinZapp.</td></tr>
+  <tr><td class="field-name">3.1.0.0</td><td>Wiadomości głosowe: w oknie redukcji szumów (Ustawienia &gt; Dźwięk) lista silników ma teraz dwa dodatkowe poziomy obok neuronowego i bramki szumów: „Średnia (SpeexDSP)” i „Lekka (WebRTC)”. Obie czyszczą całe nagranie przy wysyłaniu, bez pobierania modelu. Jeśli wybrany silnik nie może działać, używana jest podstawowa redukcja szumów, a WinZapp o tym informuje.</td></tr>
 </table>
 
   </section>

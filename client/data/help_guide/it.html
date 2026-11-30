@@ -701,7 +701,7 @@
 
 <p>Attiva la riduzione del rumore del microfono in Impostazioni &gt; Audio. Apri le impostazioni del riduttore per scaricare il modello una sola volta, scegliere il processore (CPU, CUDA 12/13 su Windows o CoreML su Mac) e gestire i componenti necessari. L’audio viene elaborato sul computer. In quella stessa finestra scegli il motore, il momento e l’azione in caso di errore:</p>
 <dl>
-  <dt>Motore di riduzione del rumore</dt><dd>Neurale / Di base (noise gate)</dd>
+  <dt>Motore di riduzione del rumore</dt><dd>Neurale / Media (SpeexDSP) / Leggera (WebRTC) / Di base (noise gate)</dd>
   <dt>Elabora i messaggi vocali</dt><dd>All&#x27;invio / Durante la registrazione</dd>
   <dt>Quando la riduzione del rumore non riesce</dt><dd>Invia con riduzione del rumore di base (predefinito) / Mantieni il messaggio vocale in sospeso per riprovare a inviarlo</dd>
 </dl>
@@ -1822,6 +1822,7 @@
   <tr><td class="field-name">3.1.0.0</td><td>Aggiornamento scaricato in attesa: se esce una versione più recente del canale scelto mentre WinZapp resta aperto, l'aggiornamento già scaricato che aspetta l'uscita (Impostazioni &gt; Generale, installa all'uscita) o che hai lasciato per dopo viene sostituito da essa, senza chiedere e senza installare nulla. WinZapp scarica e controlla la nuova versione e solo allora cambia il pacchetto; se il download o il controllo fallisce, l'ultimo pacchetto verificato resta in attesa. Il canale e i controlli di integrità non cambiano.</td></tr>
   <tr><td class="field-name">3.1.0.0</td><td>Impostazioni &gt; Generale, "Quando un aggiornamento di WinZapp finisce di scaricarsi in background": "Chiedi se installarlo adesso" apre la domanda di installazione appena il download termina; "Avvisami soltanto che è pronto, lo installo dal menu Guida" avvisa soltanto, e lo installi quando vuoi da Guida &gt; Installa l'aggiornamento scaricato. Nessuna delle due scelte richiede di attivare l'installazione all'uscita.</td></tr>
   <tr><td class="field-name">3.1.0.0</td><td>Chiamate, impostazioni della chiamata: scegliere di nuovo, nelle impostazioni dentro la chiamata, il microfono o l'altoparlante predefinito (o quello salvato) ora ha effetto anche dopo un cambio rapido (Ctrl+Alt+Shift+H/G) nella stessa chiamata: le caselle mostrano il dispositivo in uso, e la chiamata restava sul dispositivo precedente. Scegliendo "Predefinito", WinZapp rilegge l'elenco dei dispositivi di Windows, e viene usato un microfono diventato predefinito dopo l'apertura di WinZapp.</td></tr>
+  <tr><td class="field-name">3.1.0.0</td><td>Voice messages: in the noise reducer window (Settings &gt; Audio), the engine list now has two more levels besides Neural and the noise gate: "Medium (SpeexDSP)" and "Light (WebRTC)". Both clean the whole recording when you send it, with no model to download. If the chosen one cannot run, the basic noise reduction is used and WinZapp says so.</td></tr>
 </table>
 
   </section>
