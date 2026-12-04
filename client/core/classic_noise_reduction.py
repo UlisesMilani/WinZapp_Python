@@ -32,7 +32,7 @@ WEBRTC_FRAME = WEBRTC_RATE // 100  # the module only takes 10 ms frames
 # speex_preprocess_ctl requests (speex_preprocess.h)
 _SET_DENOISE = 0
 _SET_NOISE_SUPPRESS = 18
-SPEEX_SUPPRESS_DB = -25
+SPEEX_SUPPRESS_DB = -60
 SPEEX_FRAME_MS = 20
 
 _speex_lock = threading.Lock()
