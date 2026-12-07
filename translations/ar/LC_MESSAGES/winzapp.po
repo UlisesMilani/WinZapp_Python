@@ -6195,7 +6195,7 @@ msgstr "مسح الدردشات المحددة"
 #: client/ui/dialogs/call_participants.py
 #: client/ui/dialogs/channel_insights_dialog.py
 #: client/ui/dialogs/community_comments.py client/ui/dialogs/error_details.py
-#: client/ui/dialogs/history_search.py
+#: client/ui/dialogs/history_search.py client/ui/dialogs/important_info.py
 #: client/ui/dialogs/media_cleanup_dialog.py
 #: client/ui/dialogs/neteq_component_dialog.py
 #: client/ui/dialogs/new_conversation.py
@@ -10246,6 +10246,62 @@ msgid "Import .&ZIP file"
 msgstr "ا&ستيراد ملف .ZIP"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/important_info.py
+msgctxt "important_info_body"
+msgid ""
+"Before you use it\n"
+"WinZapp is not an official WhatsApp app, and WhatsApp's terms do not allow third-party clients, so an account could be limited. The reports that exist come mostly from automated or mass sending. So far no case from normal use of WinZapp is known, but we cannot guarantee it. Each person decides whether to use it.\n"
+"\n"
+"What usually puts an account at risk (based on community experience)\n"
+"- Mass or automated sending.\n"
+"- Messaging many strangers.\n"
+"- Collecting reports or blocks from other users.\n"
+"- Linking and unlinking the device many times.\n"
+"- Checking many contacts or profile photos in a row.\n"
+"Normal chatting with your contacts is not on that list.\n"
+"\n"
+"To lower the risk\n"
+"- Do not use it for mass or automated sending.\n"
+"- Do not repeat linking without need.\n"
+"- If you do not want to risk your main account, you can use a secondary one.\n"
+"- If your account is for work, stay on stable versions and avoid alpha ones.\n"
+"\n"
+"If something fails\n"
+"Check whether it is already reported or open a new report in the WinZapp issues (https://github.com/gabrielhhaber/WinZapp_Python/issues). Tell us which version and engine (WPPConnect or Neonize) you use, what you were doing and what happened. If you can, attach the logs: Settings > Advanced > \"Export this account's logs...\". Export them before restarting, because the main log is replaced when the program starts. Do not include personal data.\n"
+"\n"
+"News\n"
+"The news for each version is in the GitHub releases (https://github.com/gabrielhhaber/WinZapp_Python/releases). The program also shows the news when it updates. You can also see them in Help > What's New."
+msgstr ""
+"قبل الاستخدام\n"
+"WinZapp ليس تطبيقًا رسميًا من واتساب، وشروط واتساب لا تسمح بالتطبيقات الخارجية، لذلك قد يتم تقييد الحساب. البلاغات الموجودة تأتي في الغالب من الإرسال الآلي أو الجماعي. حتى الآن لا تُعرف أي حالة ناتجة عن الاستخدام العادي لـ WinZapp، لكن لا يمكننا ضمان ذلك. كل شخص يقرر بنفسه ما إذا كان سيستخدمه.\n"
+"\n"
+"ما الذي يعرّض الحساب عادةً للمشاكل (بحسب تجربة المجتمع)\n"
+"- الإرسال الجماعي أو الآلي.\n"
+"- مراسلة الكثير من الغرباء.\n"
+"- تراكم البلاغات أو الحظر من مستخدمين آخرين.\n"
+"- ربط الجهاز وفصله مرات كثيرة.\n"
+"- الاطلاع على الكثير من جهات الاتصال أو صور الملفات الشخصية بشكل متتابع.\n"
+"المحادثة العادية مع جهات اتصالك ليست في هذه القائمة.\n"
+"\n"
+"لتقليل المخاطر\n"
+"- لا تستخدمه للإرسال الجماعي أو الآلي.\n"
+"- لا تكرر الربط دون حاجة.\n"
+"- إذا كنت لا تريد المخاطرة بحسابك الرئيسي، يمكنك استخدام حساب ثانوي.\n"
+"- إذا كان حسابك للعمل، فالزم النسخ المستقرة وتجنب نسخ ألفا.\n"
+"\n"
+"إذا حدث خلل\n"
+"تحقق مما إذا كانت المشكلة مُبلَّغًا عنها بالفعل، أو افتح بلاغًا جديدًا في قسم المشكلات (issues) الخاص بـ WinZapp (https://github.com/gabrielhhaber/WinZapp_Python/issues). اذكر الإصدار والمحرك (WPPConnect أو Neonize) الذي تستخدمه، وماذا كنت تفعل وماذا حدث. إن استطعت، أرفق السجلات: الإعدادات > متقدم > «تصدير سجلات هذا الحساب...». صدّرها قبل إعادة التشغيل، لأن السجل الرئيسي يُستبدل عند فتح البرنامج. لا تُدرج بيانات شخصية.\n"
+"\n"
+"الأخبار\n"
+"أخبار كل إصدار موجودة في إصدارات GitHub (releases) (https://github.com/gabrielhhaber/WinZapp_Python/releases). كما يعرض البرنامج الأخبار عند التحديث. يمكنك أيضًا الاطلاع عليها من مساعدة > ما الجديد."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/important_info.py
+msgctxt "important_info_title"
+msgid "WinZapp | Important information"
+msgstr "WinZapp | معلومات مهمة"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
 #, python-brace-format
 msgctxt "incoming_call_announcement"
 msgid "{name} is calling you."
@@ -11231,6 +11287,12 @@ msgstr "البحث في جميع الدردشات"
 msgctxt "menu_import_settings"
 msgid "&Import settings..."
 msgstr "استيراد ا&لإعدادات…"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/main_window/window_chrome.py
+msgctxt "menu_important_info"
+msgid "Important information"
+msgstr "معلومات مهمة"
 
 #: translations/en-US/LC_MESSAGES/winzapp.po
 #: client/main_window/window_chrome.py
@@ -19714,6 +19776,23 @@ msgstr ""
 "WinZapp هو عميل واتساب مفتوح المصدر يركز بشكل أساسي على إمكانية الوصول "
 "لمستخدمي المكفوفين. بالاستمرار، أنت توافق على أن هذا التطبيق ليس رسميًا من "
 "شركة Meta وأن مركز المكفوفين غير مسؤول عن أي عواقب لاستخدامه."
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/important_info.py
+#, python-brace-format
+msgctxt "terms_more_info_link"
+msgid "More information is also on the WinZapp page: {url}"
+msgstr "مزيد من المعلومات أيضًا في صفحة WinZapp: {url}"
+
+#: translations/en-US/LC_MESSAGES/winzapp.po
+#: client/ui/dialogs/important_info.py
+msgctxt "terms_more_info_menu"
+msgid ""
+"To learn more about the risks and what to do if something fails, open Help >"
+" Important information."
+msgstr ""
+"لمعرفة المزيد عن المخاطر وما يجب فعله إذا حدث خلل، افتح مساعدة > معلومات "
+"مهمة."
 
 #: translations/en-US/LC_MESSAGES/winzapp.po client/main_window/settings.py
 msgctxt "terms_title"

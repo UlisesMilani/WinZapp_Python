@@ -100,6 +100,7 @@ class WindowChromeMixin:
         self._ID_INSTALL_PENDING = wx.NewIdRef()
         self._ID_WHATS_NEW     = wx.NewIdRef()
         self._ID_WHATS_NEW_SINCE = wx.NewIdRef()
+        self._ID_IMPORTANT_INFO = wx.NewIdRef()
         self._ID_ABOUT         = wx.NewIdRef()
 
         menubar = wx.MenuBar()
@@ -271,6 +272,7 @@ class WindowChromeMixin:
         help_menu.AppendSeparator()
         help_menu.Append(self._ID_WHATS_NEW, self.i18n.t("menu_whats_new"))
         help_menu.Append(self._ID_WHATS_NEW_SINCE, self.i18n.t("menu_whats_new_since"))
+        help_menu.Append(self._ID_IMPORTANT_INFO, self.i18n.t("menu_important_info"))
         help_menu.Append(self._ID_ABOUT, self.i18n.t("menu_about"))
         menubar.Append(help_menu, self.i18n.t("menu_help"))
 
@@ -300,6 +302,7 @@ class WindowChromeMixin:
                   id=self._ID_INSTALL_PENDING)
         self.Bind(wx.EVT_MENU, self._on_whats_new,     id=self._ID_WHATS_NEW)
         self.Bind(wx.EVT_MENU, self._on_whats_new_since, id=self._ID_WHATS_NEW_SINCE)
+        self.Bind(wx.EVT_MENU, self._on_important_info, id=self._ID_IMPORTANT_INFO)
         self.Bind(wx.EVT_MENU, self._on_about,         id=self._ID_ABOUT)
         self.Bind(wx.EVT_MENU, self._on_open_help_guide, id=self._ID_HELP_GUIDE)
 
@@ -1044,6 +1047,9 @@ class WindowChromeMixin:
             help_menu.FindItemById(self._ID_WHATS_NEW_SINCE).SetItemLabel(
                 self.i18n.t("menu_whats_new_since")
             )
+            help_menu.FindItemById(self._ID_IMPORTANT_INFO).SetItemLabel(
+                self.i18n.t("menu_important_info")
+            )
             help_menu.FindItemById(self._ID_ABOUT).SetItemLabel(
                 self.i18n.t("menu_about")
             )
@@ -1075,6 +1081,11 @@ class WindowChromeMixin:
         from core.help_guide import open_help_guide
         if not open_help_guide(self.i18n.language):
             self.speak_output.output(self.i18n.t("help_guide_unavailable"))
+
+    def _on_important_info(self, event=None):
+        """Help > Important information: risk note, what to do if something fails."""
+        from ui.dialogs import important_info
+        important_info.show(self, self.i18n)
 
     def _on_about(self, event=None):
         """Show application authorship, version and license information."""

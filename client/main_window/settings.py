@@ -467,7 +467,11 @@ class SettingsMixin:
         )
         sizer = wx.BoxSizer(wx.VERTICAL)
 
-        msg_ctrl = wx.StaticText(dlg, label=self.i18n.t("terms_message"))
+        from ui.dialogs.important_info import terms_notice_extra
+        msg_ctrl = wx.StaticText(
+            dlg,
+            label=self.i18n.t("terms_message") + "\n\n" + terms_notice_extra(self.i18n),
+        )
         msg_ctrl.Wrap(480)
         sizer.Add(msg_ctrl, 0, wx.ALL, 15)
 
