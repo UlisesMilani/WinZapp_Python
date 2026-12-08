@@ -6,6 +6,7 @@ from core.chat_row_text import AFTER as UNREAD_AFTER, BEFORE as UNREAD_BEFORE
 from core.page_size import MAX_MESSAGES_PAGE_SIZE, clamp_messages_page_size
 from ui.dialogs.typing_feedback_controls import TypingFeedbackControls
 from ui.dialogs.sound_event_files import SoundEventFiles
+from ui.conversation_panel import row_order as row_order_module
 from wx.lib.scrolledpanel import ScrolledPanel
 from core import connection_engine as engines
 from core.listed_chats import channels_listed
@@ -969,6 +970,16 @@ class SettingsDialog(LazyUnitsMixin, ShortcutsTabMixin, TranscriptionTabMixin, E
             self._speech_page, label=i18n.t("speech_speak_other_conv_label")
         )
         speech_sizer.Add(self._speak_other_conv_check, 0, wx.ALL, 8)
+
+        # Reading order of a message-list row (ui/conversation_panel/row_order.py).
+        # The working copy is applied on Save/Apply.
+        self._message_row_order = list(row_order_module.NAME_FIRST)
+        self._message_row_order_changed = False
+        self._message_row_order_btn = wx.Button(
+            self._speech_page, label=i18n.t("speech_message_row_order_button")
+        )
+        speech_sizer.Add(self._message_row_order_btn, 0, wx.ALL, 8)
+        self._message_row_order_btn.Bind(wx.EVT_BUTTON, self._on_message_row_order)
 
         self._speech_page.SetSizer(speech_sizer)
         self._speech_dialog.set_body(self._speech_page)
@@ -3204,6 +3215,11 @@ class SettingsDialog(LazyUnitsMixin, ShortcutsTabMixin, TranscriptionTabMixin, E
             self._announce_link_previews_check.SetValue(speech.get("announce_link_previews", True))
             self._speak_active_conv_check.SetValue(speech.get("speak_active_conv_messages", True))
             self._speak_other_conv_check.SetValue(speech.get("speak_other_conv_messages", True))
+            saved_row_order = speech.get("message_row_order", [])
+            self._message_row_order = (
+                list(saved_row_order) if row_order_module.valid_order(saved_row_order)
+                else list(row_order_module.row_order(self.main_window.settings)))
+            self._message_row_order_changed = False
         if wanted(unit, "audio"):
             self._silence_while_recording_check.SetValue(speech.get("silence_while_recording", False))
         if wanted(unit, "sounds"):
@@ -3549,6 +3565,17 @@ class SettingsDialog(LazyUnitsMixin, ShortcutsTabMixin, TranscriptionTabMixin, E
     def _classic_sounds_ticked(self) -> bool:
         cb = getattr(self, "_classic_sounds_cb", None)
         return bool(cb is not None and cb.IsEnabled() and cb.GetValue())
+
+    def _on_message_row_order(self, event):
+        from ui.dialogs.message_row_order_dialog import MessageRowOrderDialog
+        dialog = MessageRowOrderDialog(self, self.main_window.i18n, self._message_row_order)
+        try:
+            if dialog.ShowModal() == wx.ID_OK and dialog.order != list(self._message_row_order):
+                self._message_row_order = dialog.order
+                self._message_row_order_changed = True
+                self._mark_dirty()
+        finally:
+            dialog.Destroy()
 
     def _on_classic_sounds_toggle(self, event):
         """Ticking the old-sounds box without the files asks to download them;
@@ -4618,6 +4645,7 @@ class SettingsDialog(LazyUnitsMixin, ShortcutsTabMixin, TranscriptionTabMixin, E
         if old_message_list_mode == "dataview":
             old_message_list_mode = "listbox"
         old_show_listbox_count = bool(ui_settings.get("show_listbox_item_count", False))
+        old_row_order = row_order_module.row_order(self.main_window.settings)
         if ready(self, "messages"):
             new_show_listbox_count = self._show_listbox_count_cb.GetValue()
             ui_settings["message_list_mode"] = new_message_list_mode
@@ -4880,6 +4908,10 @@ class SettingsDialog(LazyUnitsMixin, ShortcutsTabMixin, TranscriptionTabMixin, E
             self.main_window.settings.setdefault("speech_content", {})[
                 "speak_other_conv_messages"
             ] = self._speak_other_conv_check.GetValue()
+            if self._message_row_order_changed:
+                self.main_window.settings.setdefault("speech_content", {})[
+                    "message_row_order"
+                ] = list(self._message_row_order)
         if ready(self, "audio"):
             self.main_window.settings.setdefault("speech_content", {})[
                 "silence_while_recording"
@@ -5191,6 +5223,13 @@ class SettingsDialog(LazyUnitsMixin, ShortcutsTabMixin, TranscriptionTabMixin, E
             self.main_window.add_chats_to_ui()
         if sender_numbers_changed and not (self_reference_changed or vm_mode_changed or unsaved_mark_changed
                                            or channels_changed or unread_position_changed):
+            if cp is not None and getattr(cp, "conversation", None) is not None:
+                cp.populate_messages(preserve_focus=True)
+        # Reading order of the message list: the open list is rendered again,
+        # or its rows would keep the old order until reloaded.
+        if (row_order_module.row_order(self.main_window.settings) != old_row_order
+                and not (self_reference_changed or vm_mode_changed or unsaved_mark_changed
+                         or channels_changed or unread_position_changed or sender_numbers_changed)):
             if cp is not None and getattr(cp, "conversation", None) is not None:
                 cp.populate_messages(preserve_focus=True)
         if self_reference_changed or vm_mode_changed:
@@ -5642,6 +5681,7 @@ class SettingsDialog(LazyUnitsMixin, ShortcutsTabMixin, TranscriptionTabMixin, E
             self._announce_link_previews_check.SetLabel(i18n.t("speech_announce_link_previews_label"))
             self._speak_active_conv_check.SetLabel(i18n.t("speech_speak_active_conv_label"))
             self._speak_other_conv_check.SetLabel(i18n.t("speech_speak_other_conv_label"))
+            self._message_row_order_btn.SetLabel(i18n.t("speech_message_row_order_button"))
         if ready(self, "audio"):
             self._silence_while_recording_check.SetLabel(i18n.t("speech_silence_while_recording_label"))
         if ready(self, "general"):

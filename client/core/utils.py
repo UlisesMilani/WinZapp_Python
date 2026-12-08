@@ -1443,6 +1443,8 @@ DEFAULT_SETTINGS = {
         "announce_link_previews": True,
         "speak_active_conv_messages": True,
         "speak_other_conv_messages": True,
+        # Reading order of the message-list rows (a list of the five parts).
+        "message_row_order": [],
         "silence_while_recording": False
     },
     "active_sound_pack": "default",
