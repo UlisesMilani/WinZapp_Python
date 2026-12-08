@@ -40,8 +40,8 @@ def test_notice_points_to_the_menu_and_only_adds_the_page_when_it_is_known():
     assert with_page.endswith("https://example.test/p")
 
 
-def test_the_page_address_stays_a_placeholder_until_it_is_published():
-    assert important_info.INFO_PAGE_URL == ""
+def test_the_page_address_is_the_published_winzapp_page():
+    assert important_info.INFO_PAGE_URL == "https://blind-center.com.br/projects/winzapp"
 
 
 def test_help_menu_wires_the_section():

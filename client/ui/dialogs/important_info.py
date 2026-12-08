@@ -9,10 +9,10 @@ Plain wx controls only (imported when the window opens, so the pure helper
 below is testable without wx); the text field takes the focus, Esc and Close close.
 """
 
-# TODO(placeholder): address of the WinZapp page that carries this same text.
-# Left empty until the page is published; while it is empty the first-run
-# notice only points to Help > Important information (see terms_notice_extra).
-INFO_PAGE_URL = ""
+# Address of the WinZapp page that carries this same text (published on the
+# Blind Center site). While it is empty the first-run notice only points to
+# Help > Important information (see terms_notice_extra).
+INFO_PAGE_URL = "https://blind-center.com.br/projects/winzapp"
 
 
 def terms_notice_extra(i18n, url=None):
