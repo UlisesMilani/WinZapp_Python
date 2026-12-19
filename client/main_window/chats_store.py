@@ -548,9 +548,10 @@ class ChatsStoreMixin:
         )
         return name if is_group else mark_unsaved_name(self, jid, name)
 
-    def get_chats(self, limit: int = 200):
+    def get_chats(self, limit: int = 200, open_jid: str | None = None,
+                  open_limit: int | None = None):
         try:
-            return self.db.get_chats(limit=limit)
+            return self.db.get_chats(limit=limit, open_jid=open_jid, open_limit=open_limit)
         except Exception as e:
             self.error_sound.play()
             wx.MessageBox(f"{self.i18n.t('chat_load_failed')} {format_exc()}", self.i18n.t("error").format(app_name=self.app_name), wx.OK | wx.ICON_ERROR)

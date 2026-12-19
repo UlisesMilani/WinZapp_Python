@@ -309,6 +309,12 @@ class _LoopStub:
         self.walked = []
         self.returned_early = False
         self._passes = 0
+        # The loop stands down while the window is not on screen (the backfill
+        # only walks history while somebody could be looking at it). Spelled
+        # out as real False values: __getattr__ would hand back a truthy
+        # lambda, and the loop would then pause for its whole budget.
+        self._window_hidden = False
+        self.background_mode = False
 
     # collaborators the loop calls
     def refresh_history_still_landing(self, context=""):

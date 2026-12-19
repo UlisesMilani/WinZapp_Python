@@ -68,6 +68,25 @@ class TestNormalOperation:
         chats = bridge.get_chats()
         assert len(chats["jid@w"]["messages"]["messages"]["records"]) == 12
 
+    def test_get_chats_keeps_a_longer_page_for_the_open_chat(self, bridge):
+        """The startup load asks for a small page per chat and a long one for
+        the chat it is about to show: the previews are all the list needs, and
+        decrypting 200 messages per chat before the window exists is what made
+        a large account take minutes to open."""
+        for jid in ("open@w", "other@w"):
+            bridge.upsert_chat(jid, {"remoteJid": jid})
+            for i in range(30):
+                bridge.insert_message(jid, {
+                    "key": {"remoteJid": jid, "id": f"m{i}"},
+                    "messageTimestamp": i,
+                })
+        chats = bridge.get_chats(limit=15, open_jid="open@w", open_limit=200)
+        assert len(chats["open@w"]["messages"]["messages"]["records"]) == 30
+        assert len(chats["other@w"]["messages"]["messages"]["records"]) == 15
+        # Same call without an open chat: every chat gets the small page.
+        chats = bridge.get_chats(limit=15)
+        assert len(chats["open@w"]["messages"]["messages"]["records"]) == 15
+
 
 class TestTimeout:
     def test_slow_coroutine_raises_timeout_instead_of_hanging(self, bridge):

@@ -9,6 +9,7 @@ instance, so every attribute set in MainWindow.__init__ is available here.
 import logging
 import time
 import wx
+from core.database_bridge import DatabaseBridgeTimeout
 from core.transcription import errors as transcription_errors
 from core.transcription import stored as stored_transcription
 
@@ -116,14 +117,40 @@ class TranscriptionStoreMixin:
             record = dict(current)
             storage_jids = self._transcription_storage_jids(jid)
 
+            def _persist(bulk: bool = False):
+                # The routine call keeps its exact old shape: `bulk` is only
+                # passed on the retry, so every caller and test double that
+                # knows the three-argument form still works.
+                if bulk:
+                    written = db.set_message_transcription(storage_jids, real_id, value, bulk=True)
+                else:
+                    written = db.set_message_transcription(storage_jids, real_id, value)
+                if not written:
+                    db.insert_message(jid, record)
+                    # The missing row is the database's own line; this
+                    # one says only what was done about it.
+                    logging.info("[transcription] fell back to writing the message whole")
+
             def _bg_persist():
                 # Nothing about the message in these lines — not its id either.
                 try:
-                    if not db.set_message_transcription(storage_jids, real_id, value):
-                        db.insert_message(jid, record)
-                        # The missing row is the database's own line; this
-                        # one says only what was done about it.
-                        logging.info("[transcription] fell back to writing the message whole")
+                    _persist()
+                except DatabaseBridgeTimeout:
+                    # Not a failure yet. The bridge stopped waiting after its
+                    # routine 20 s, which happens routinely while a sync or a
+                    # backfill page holds the single connection; the write
+                    # itself may still land. A transcription takes minutes to
+                    # produce and the user is looking at it, so one more try
+                    # with the long timeout is cheap next to saying it was
+                    # lost. Only a second failure is said.
+                    logging.info("[transcription] the database did not answer in the routine "
+                                 "timeout; retrying once with the long one")
+                    try:
+                        _persist(bulk=True)
+                    except Exception as exc:
+                        logging.warning("[transcription] storing a transcription failed after a "
+                                        "retry: %s", type(exc).__name__)
+                        wx.CallAfter(self._say_transcription_not_stored)
                 except Exception as exc:
                     logging.warning("[transcription] storing a transcription failed: %s",
                                     type(exc).__name__)

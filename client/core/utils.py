@@ -1882,7 +1882,9 @@ def prune_chats_messages(chats) -> bool:
     changed = False
     if not isinstance(chats, dict):
         return False
-    for chat in chats.values():
+    # Snapshot: at startup this pass runs on its own worker while the first
+    # sync may already be adding chats to the same dict.
+    for chat in list(chats.values()):
         try:
             records = (
                 chat.get("messages", {}).get("messages", {}).get("records", [])

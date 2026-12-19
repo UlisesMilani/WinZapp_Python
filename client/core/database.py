@@ -447,7 +447,9 @@ class DatabaseManager:
 
     # ── Chats ───────────────────────────────────────────────────────────────
 
-    async def get_chats(self, limit: int = _CHAT_PAGE_SIZE) -> dict[str, dict]:
+    async def get_chats(self, limit: int = _CHAT_PAGE_SIZE,
+                        open_jid: str | None = None,
+                        open_limit: int | None = None) -> dict[str, dict]:
         """Return all chats as ``{jid: chat_dict}``, compatible with main.py.
 
         Each chat dict includes a ``messages`` wrapper with the first
@@ -462,6 +464,15 @@ class DatabaseManager:
         overwrite it with the real (larger) record set. Defaulting to the
         same page size used everywhere else in the app removes that whole
         class of wrong-at-a-glance counts.
+
+        ``limit`` is per chat, and the startup call asks for a small page: what
+        this returns is a preview for the list (last message, unread count) —
+        opening a conversation replaces its records with a page from the
+        database (ConversationsPanel._load_conversation_page_from_db) — so
+        decrypting and parsing 200 messages for every chat before the window
+        exists is work nobody sees. ``open_jid``/``open_limit`` keep a longer
+        page for the one chat a caller is about to show; at startup there is
+        none.
         """
         conn = await self._ensure_conn()
         cursor = await conn.execute(
@@ -472,7 +483,8 @@ class DatabaseManager:
         for row in rows:
             jid = row["jid"]
             last_msg = self._decrypt_json(row["last_message_json"])
-            msgs = await self._build_message_wrapper(jid, limit=limit)
+            page = open_limit if (open_jid and jid == open_jid and open_limit) else limit
+            msgs = await self._build_message_wrapper(jid, limit=page)
             t = 0
             try:
                 t = int(row["t"] or 0)

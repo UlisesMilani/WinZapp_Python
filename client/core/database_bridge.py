@@ -305,8 +305,12 @@ class DatabaseBridge(EventWritesMixin):
 
     # ── Delegated read methods ────────────────────────────────────────────────
 
-    def get_chats(self, limit: int = 200) -> dict[str, dict]:
-        return self._call(self._db.get_chats(limit), timeout=_BULK_CALL_TIMEOUT)
+    def get_chats(self, limit: int = 200, open_jid: str | None = None,
+                  open_limit: int | None = None) -> dict[str, dict]:
+        return self._call(
+            self._db.get_chats(limit, open_jid=open_jid, open_limit=open_limit),
+            timeout=_BULK_CALL_TIMEOUT,
+        )
 
     def get_chat_jids(self) -> list[str]:
         return self._call(self._db.get_chat_jids())
@@ -409,10 +413,22 @@ class DatabaseBridge(EventWritesMixin):
 
 
     def set_message_transcription(
-        self, remote_jids, message_id: str, value: dict
+        self, remote_jids, message_id: str, value: dict, bulk: bool = False
     ) -> bool:
+        """Write one message's transcription.
+
+        *bulk* asks for the long timeout instead of the routine one. It exists
+        for the one caller that retries: store_message_transcription() gets
+        this call minutes after the text was produced, when the connection is
+        busy with a sync or a backfill page, and a write that merely had to
+        wait 20 s must not be reported to the user as a transcription that
+        could not be kept. The retry is safe because this write is a dated
+        decision on a single row: writing the same value twice leaves the row
+        exactly where one write would have (see DatabaseBridgeTimeout).
+        """
         return self._call(
-            self._db.set_message_transcription(remote_jids, message_id, value)
+            self._db.set_message_transcription(remote_jids, message_id, value),
+            timeout=_BULK_CALL_TIMEOUT if bulk else _DEFAULT_CALL_TIMEOUT,
         )
 
     def delete_message_transcription(

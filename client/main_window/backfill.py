@@ -24,12 +24,36 @@ from core.channels import history_ends_on_server
 from core.utils import auto_download_enabled
 from core.page_heap import collect_after_batch
 from core.sync_progress import ProgressThrottle
+from core.dialog_foreground import parent_is_hidden
 from core.media_on_disk import already_stored
 from core import short_chat_rest
 from core import gap_phone_repair
 from main_window import history_boundary
 from main_window.message_rules import describe_history_sync_health
 from main_window.history import HistoryMixin
+
+
+def _backfill_pause_reason(window) -> str:
+    """Why the history backfill must stand down right now, or "".
+
+    Two reasons, both temporary. A voice call or an audio capture is the older
+    one (see MainWindow._background_work_paused()). The other is the window not
+    being on screen: the backfill walks history through the single Puppeteer
+    page and writes every page it gets to SQLite, and none of that is work the
+    user can see or asked for while WinZapp sits in the tray. On a slow machine
+    it is the difference between a quiet tray icon and a laptop that keeps
+    working all night.
+
+    Nothing is lost by waiting. The walk is durable, the anchor is read from
+    the database and exhausted chats are persisted, so it resumes where it
+    stopped as soon as the window is back, and the periodic sync keeps
+    delivering new messages in the meantime.
+    """
+    if window._background_work_paused():
+        return "voice call or audio recording"
+    if parent_is_hidden(window):
+        return "window hidden"
+    return ""
 
 
 def _in_history_gap(window, jid: str) -> bool:
@@ -901,13 +925,14 @@ class BackfillMixin:
 
                 if not sync_context_is_current(self, context):
                     return
-                if self._background_work_paused():
+                pause_reason = _backfill_pause_reason(self)
+                if pause_reason:
                     # Logged once per call, not once per second: this loop
                     # re-checks every second and the line was filling the log
                     # file users are asked to send.
                     if not getattr(self, "_backfill_call_pause_logged", False):
                         self._backfill_call_pause_logged = True
-                        logging.info("[backfill] paused during voice call or audio recording")
+                        logging.info("[backfill] paused: %s", pause_reason)
                     delay = 1
                     continue
                 self._backfill_call_pause_logged = False
@@ -1011,7 +1036,7 @@ class BackfillMixin:
                         "[deep-backfill] Pass %d: walking %d of %d chat(s) further back.",
                         attempt, len(window), len(deep_pending))
                     for jid in window:
-                        if self._background_work_paused():
+                        if _backfill_pause_reason(self):
                             break
                         if getattr(self, "_sync_run_id", 0) != my_run:
                             return

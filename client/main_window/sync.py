@@ -60,6 +60,17 @@ class SyncMixin:
     completion.md).
     """
 
+    # Messages per chat read from the database before the window exists. The
+    # startup load only feeds the chat list (last message, unread count, the
+    # previews) — opening a conversation replaces its records with a page from
+    # the database — so the old 200 per chat bought nothing the user could see
+    # and cost a decrypt, a JSON parse and two queries for every one of them.
+    # Measured on a 113 MB account: 200 per chat is tens of thousands of
+    # messages before the first window. A chat opened from the list is
+    # unaffected, and the backfill and the periodic sync still fill history in
+    # the background.
+    _STARTUP_CHAT_PAGE_SIZE = 15
+
     def _on_menu_toggle_offline(self, event=None):
         """Sincronização menu / Ctrl+Alt+Shift+O: toggle offline mode."""
         self.toggle_offline_mode()
@@ -575,9 +586,8 @@ class SyncMixin:
         from core import misfiled_group_repair
         returned = misfiled_group_repair.run_at_startup(self)
         #Get Local Chats
-        self.chats = self.get_chats()
+        self.chats = self.get_chats(limit=self._STARTUP_CHAT_PAGE_SIZE)
         misfiled_group_repair.refresh_after_return(self, *returned)
-        self._reconstruct_last_reactions_from_records()
         logging.info("[prepare_sync] local chats loaded (%d) — loading LID cache", len(self.chats))
         self._load_local_lid_cache()
 
@@ -595,6 +605,10 @@ class SyncMixin:
 
         # Build cache first so deduplicate_chats() can use it as a fallback
         # for @lid chats whose messages carry no remoteJidAlt bridge field.
+        # This one stays on the main thread: deduplicate_chats(),
+        # normalize_chats() and the contacts pass below all read it, and
+        # without it the same conversation is listed twice. It is cheap now
+        # that each chat arrives with 15 records instead of 200.
         self._build_lid_to_phone_cache()
         self.chats = self.deduplicate_chats(self.chats)
         self.chats = self.normalize_chats(self.chats)
@@ -604,27 +618,15 @@ class SyncMixin:
         # _build_lid_to_phone_cache() above): the scan a few lines up ran
         # while self.contacts was still empty and could move nothing.
         self._follow_contacts_saved_under_lids_at_startup()
-        # One-time cleanup: slim bloated quoted-message payloads left behind by
-        # older versions (full thumbnails / mediaKeys / URLs), which made
-        # conversations with many replies slow to open. Runs now that chats,
-        # contacts and the LID caches are all loaded, so the debounced save
-        # persists the complete record set.
-        if prune_chats_messages(self.chats):
-            logging.info("[startup] pruned bloated quoted-message data")
-            self._schedule_save()
-        # Replies already on disk that quote an "Aguardando mensagem" stored
-        # before quote recovery existed.
-        # Guarded as a whole: this runs inside __init__, where anything that
-        # escapes stops WinZapp from starting at all -- this pass already did
-        # that once. A stored chat can hold "messages": None, which the
-        # chained .get() read raised on.
-        try:
-            for jid, chat in list(self.chats.items()):
-                records = _chat_message_records(chat)
-                if records:
-                    self._recover_placeholders_from_replies(jid, records)
-        except Exception:
-            logging.exception("[quote-recovery] startup pass failed")
+        # The record-wide passes (reaction previews, the one-time cleanup of
+        # bloated quoted-message payloads left behind by older versions, and
+        # quote recovery for old "Aguardando mensagem" placeholders) no longer
+        # run here: each walks every record of every chat, and they ran on the
+        # main thread before the window existed. They now start after this
+        # method returns, on a worker that yields - see
+        # _start_startup_record_passes(). The mentions scan is started here
+        # because the call itself only spawns its own worker.
+        self._start_startup_record_passes()
         self.scan_all_cached_messages_for_mentions()
         # NOTE: the "connected" sound is deliberately NOT played here. Reaching
         # this point only proves the *local* WPPConnect API answered — with no
@@ -648,6 +650,75 @@ class SyncMixin:
         self.wait_messages_set()
         self.start_connection_health_checker()
         logging.info("[prepare_sync] done")
+
+    # How long the startup record passes wait before touching anything, so
+    # init_UI()/Show() finish first and the window is on screen while they run.
+    _STARTUP_PASSES_DELAY = 2.0
+    # Chats between yields inside the quote-recovery pass.
+    _STARTUP_PASSES_YIELD_EVERY = 25
+
+    def _start_startup_record_passes(self):
+        """Run the record-wide startup passes off the main thread, yielding.
+
+        Three passes used to run inside prepare_sync(), on the main thread,
+        before there was a window: the reaction previews replayed from stored
+        reactionMessage records, the pruning of bloated quoted-message
+        payloads, and quote recovery for "Aguardando mensagem" placeholders.
+        Each walks every record of every chat, so together they held the
+        window back for as long as the load itself did.
+
+        They are safe to move: all three only rewrite dicts that are already
+        in memory (the reaction preview is an in-memory key, the pruning
+        rewrites fields in place, quote recovery hands its writes to its own
+        worker) and none of them reads a widget. Anything that does need the
+        UI thread is posted with wx.CallAfter.
+
+        The passes are re-entrant with the first sync: they take a snapshot of
+        the chat list and each chat's records, and a chat the sync replaces in
+        the meantime simply is not visited by this run.
+        """
+        if getattr(self, "_startup_record_passes_running", False):
+            return
+        self._startup_record_passes_running = True
+
+        def _work():
+            try:
+                time.sleep(self._STARTUP_PASSES_DELAY)
+                if getattr(self, "_shutting_down", False):
+                    return
+                self._reconstruct_last_reactions_from_records()
+                # The previews it just filled are in memory, and the list was
+                # already built without them: one debounced rebuild puts them
+                # on screen (safe from any thread, see _schedule_set_chats).
+                self._schedule_set_chats()
+                if getattr(self, "_shutting_down", False):
+                    return
+                time.sleep(0)
+                if prune_chats_messages(self.chats):
+                    logging.info("[startup] pruned bloated quoted-message data")
+                    wx.CallAfter(self._schedule_save)
+                # Replies already on disk that quote an "Aguardando mensagem"
+                # stored before quote recovery existed. Guarded per chat, as
+                # the main-thread version was: a stored chat can hold
+                # "messages": None, which the chained .get() read raised on.
+                for index, (jid, chat) in enumerate(list(self.chats.items())):
+                    if getattr(self, "_shutting_down", False):
+                        return
+                    try:
+                        records = _chat_message_records(chat)
+                        if records:
+                            self._recover_placeholders_from_replies(jid, records)
+                    except Exception:
+                        logging.exception("[quote-recovery] startup pass failed for %s", jid)
+                    if index % self._STARTUP_PASSES_YIELD_EVERY == 0:
+                        time.sleep(0.01)
+                logging.info("[prepare_sync] startup record passes done")
+            except Exception:
+                logging.exception("[prepare_sync] startup record passes failed")
+            finally:
+                self._startup_record_passes_running = False
+
+        threading.Thread(target=_work, name="startup-record-passes", daemon=True).start()
 
     # Minimum gap between two sync attempts.  The health checker calls
     # trigger_sync_if_needed() every 30 s so an interrupted sync always resumes
