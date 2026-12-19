@@ -380,7 +380,11 @@ class TestEveryPathIsWired:
         assert "quote recovery failed" in src
 
     def test_startup_repairs_what_is_already_on_disk(self):
-        src = inspect.getsource(MainWindow.prepare_sync)
+        # The pass itself moved off prepare_sync() onto the startup worker
+        # (it walks every record of every chat and held the window back);
+        # what startup still has to do is start that worker.
+        assert "self._start_startup_record_passes()" in inspect.getsource(MainWindow.prepare_sync)
+        src = inspect.getsource(MainWindow._start_startup_record_passes)
         assert "self._recover_placeholders_from_replies(jid, records)" in src
 
 
@@ -414,12 +418,17 @@ class TestReviewRound:
 
     def test_the_startup_pass_reads_records_safely_and_cannot_escape(self):
         """A stored chat can hold "messages": None; the chained .get() raised
-        out of __init__ (this pass had already stopped WinZapp starting once)."""
-        src = inspect.getsource(MainWindow.prepare_sync)
-        loop = src[src.index("for jid, chat in list(self.chats.items()):") - 200:]
+        out of __init__ (this pass had already stopped WinZapp starting once).
+
+        It runs on its own worker now, so it cannot take startup down at all.
+        What still has to hold: one chat that raises must not end the pass for
+        the chats after it, and the worker's own body is guarded as well."""
+        src = inspect.getsource(MainWindow._start_startup_record_passes)
+        loop = src[src.index("for index, (jid, chat) in enumerate(list(self.chats.items())):"):]
         assert "records = _chat_message_records(chat)" in loop
-        assert loop.index("try:") < loop.index("for jid, chat in list(self.chats.items()):")
-        assert 'logging.exception("[quote-recovery] startup pass failed")' in loop
+        assert loop.index("try:") < loop.index("self._recover_placeholders_from_replies(jid, records)")
+        assert 'logging.exception("[quote-recovery] startup pass failed for %s", jid)' in loop
+        assert 'logging.exception("[prepare_sync] startup record passes failed")' in src
 
 
 class TestKnownContentOutlivesACiphertextCopy:
